@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bernard.co - Aviator Signals</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1115;
+      --card:#121419;
+      --muted:#98A0AB;
+      --accent:#10b981;
+      --accent-2:#f59e0b;
+      --pill:#0b1220;
+      --rounded:14px;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#08090b 0%, #0b0d10 60%);
+      color:#e6eef6;
+      font-size:15px;
+      -webkit-font-smoothing:antialiased;
+      padding:20px;
+    }
+    .container{max-width:820px;margin:0 auto;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;}
+    .title{display:flex;gap:12px;align-items:center;}
+    .logo{background:linear-gradient(135deg,#0ea5a4,#7c3aed);width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,0.45);}
+    h1{font-size:18px; margin:0}
+    .online{background:var(--card);padding:6px 10px;border-radius:999px;color:var(--muted);font-size:13px;}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius: var(--rounded);padding:18px;box-shadow: 0 6px 22px rgba(2,6,23,0.6);margin-bottom:18px;border:1px solid rgba(255,255,255,0.02);}
+    .velas{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;gap:10px;background:var(--pill);padding:9px 14px;border-radius:999px;color:var(--muted);font-weight:600;box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);}
+    .velas .numbers{display:flex;gap:8px;}
+    .bubble{background:rgba(0,0,0,0.45);padding:8px 12px;border-radius:10px;font-weight:700;min-width:56px;text-align:center;box-shadow: 0 4px 12px rgba(2,6,23,0.6);}
+    .bubble.purple{background:linear-gradient(90deg,#2b1055,#6f42c1);color:#fff}
+    .bubble.pink{background:linear-gradient(90deg,#8b1b3b,#c026d3);color:#fff}
+    .bubble.blue{background:linear-gradient(90deg,#0ea5e9,#0ea5a4);color:#fff}
+    .entry{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:12px;}
+    .entry-left{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .small-box{background: rgba(255,255,255,0.02);padding:10px 14px;border-radius:10px;min-width:96px;text-align:center;color:var(--muted);font-weight:600;}
+    .controls{display:flex;gap:12px;align-items:center}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;box-shadow: 0 8px 20px rgba(2,6,23,0.6);}
+    .btn-green{background: linear-gradient(180deg, #16a34a, #059669);color:white;min-width:160px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+    .btn-orange{background: linear-gradient(180deg, #f59e0b, #d97706);color:white;min-width:150px;}
+    .history{margin-top:14px;}
+    .history-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .filters{display:flex;gap:8px}
+    .filter{background:var(--pill);padding:8px 12px;border-radius:999px;font-weight:700;color:var(--muted);}
+    .history-list{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+    .history-item{background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(255,255,255,0.01));padding:12px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(255,255,255,0.02);}
+    .left{display:flex;gap:12px;align-items:center;}
+    .time{color:var(--muted);font-weight:700;min-width:92px}
+    .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .meta .meta-pill{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--muted);}
+    .badge{padding:10px 14px;border-radius:999px;font-weight:800;min-width:78px;text-align:center;color:white;}
+    .badge.green{background:linear-gradient(180deg,#16a34a,#059669)}
+    .badge.red{background:linear-gradient(180deg,#dc2626,#b91c1c)}
+    .alerts{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;}
+    .countdown{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;background:rgba(255,255,255,0.02);border-radius:10px;font-weight:800;min-width:120px;justify-content:center}
+    .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+    @keyframes pulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:0.6}100%{transform:scale(1);opacity:1}}
+    @media (max-width:640px){.controls{flex-direction:column;width:100%}.btn{width:100%}.entry-left{width:100%}}
+
+    /* Modal styles */
+    .modal-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,0.66);display:none;align-items:center;justify-content:center;z-index:1200;
+    }
+    .modal{
+      width: min(720px, 92%);
+      background: linear-gradient(180deg, rgba(6,8,12,0.96), rgba(10,12,16,0.98));
+      border-radius:18px;
+      padding:22px;
+      border:4px solid rgba(16,185,129,0.14);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      position:relative;
+      color:#e6eef6;
+    }
+    .modal h2{
+      margin:0;
+      text-align:center;
+      font-size:22px;
+      color:var(--accent);
+      font-weight:800;
+      letter-spacing:0.6px;
+    }
+    .modal .close-x{
+      position:absolute;right:14px;top:10px;font-size:20px;color:rgba(255,255,255,0.6);cursor:pointer;padding:6px;border-radius:50%;
+    }
+    .modal p{
+      color:#c9d6df;
+      line-height:1.5;
+      margin:18px 6px 20px 6px;
+      text-align:center;
+      font-size:15px;
+    }
+    .modal .buttons{display:flex;gap:14px;justify-content:center;margin-top:6px}
+    .modal .btn-close{
+      background:#5b6168;color:#fff;padding:12px 18px;border-radius:12px;border:none;font-weight:800;min-width:140px;cursor:pointer;
+    }
+    .modal .btn-deposit{
+      background: linear-gradient(180deg,#16a34a,#059669);color:white;padding:12px 18px;border-radius:12px;border:none;font-weight:800;min-width:200px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+      box-shadow: 0 8px 20px rgba(5,150,105,0.18);
+    }
+    .modal .note{
+      margin-top:12px;color:var(--muted);font-size:13px;text-align:center;
+    }
+    .modal-overlay.show{display:flex}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">
+        <div class="logo">BC</div>
+        <div>
+          <h1>Bernard.co - Aviator Signals</h1>
+          <div style="color:var(--muted); font-size:13px">Sistema Cashout • Aguarde entrada</div>
+        </div>
+      </div>
+      <div class="online" id="onlineCounter">● 3 online</div>
+    </header>
+
+    <section class="card">
+      <div class="velas">
+        <div class="pill">
+          <span style="width:10px;height:10px;border-radius:50%;background:#60a5fa;display:inline-block"></span>
+          <span id="pillText" style="font-weight:800">Analisando velas</span>
+          <span style="opacity:.6;font-weight:600">...</span>
+        </div>
+        <div class="numbers">
+          <div class="bubble blue">1.53x</div>
+          <div class="bubble purple">4.38x</</div>
+          <div class="bubble pink">13.32x</div>
+          <div class="bubble purple">2.58x</div>
+          <div class="bubble blue">1.37x</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-left">
+          <div style="font-weight:800">Entrada confirmada</div>
+          <div class="small-box"><div style="font-size:12px;color:var(--muted)">Depois de</div><div style="font-size:16px;margin-top:6px">--</div></div>
+          <div class="small-box"><div style="font-size:12px;color:var(--muted)">Cashout</div><div style="font-size:16px;margin-top:6px">--</div></div>
+          <div class="small-box"><div style="font-size:12px;color:var(--muted)">GALES</div><div style="font-size:16px;margin-top:6px">--</div></div>
+        </div>
+        <div class="controls">
+          <a href="https://sshortly.net/3a58144" target="_blank" class="btn btn-green" id="betLink">Apostar</a>
+          <button class="btn btn-orange" id="alertBtn">Ativar Alerta</button>
+        </div>
+      </div>
+
+      <div class="history">
+        <div class="history-header">
+          <div style="font-weight:800">Histórico</div>
+          <div class="filters">
+            <div class="filter">Tudo</div>
+            <div class="filter">Green</div>
+            <div class="filter">Loss</div>
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <div style="color:var(--muted); margin-top:10px; font-size:13px; text-align:center">Puxe para baixo para atualizar</div>
+      </div>
+    </section>
+
+    <section class="card alerts">
+      <div>
+        <div style="font-weight:800; margin-bottom:6px">Ative os alertas!</div>
+        <div style="color:var(--muted); font-size:14px">Para receber os sinais mesmo com o site fechado.</div>
+      </div>
+      <div>
+        <button class="btn btn-orange" id="notifyBtn">Ativar notificações</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" role="document">
+      <div class="close-x" id="closeX" aria-hidden="true">✕</div>
+      <h2 id="modalTitle">AVISO IMPORTANTE</h2>
+      <p>
+        Para utilizar os sinais de forma eficaz, é necessário estar conectado à plataforma de apostas oficial. Caso ainda não possua conta, recomendamos aceder através do botão abaixo para obter as melhores condições de entrada.
+      </p>
+
+      <div class="buttons">
+        <button class="btn-close" id="modalClose">FECHAR</button>
+        <a href="https://sshortly.net/3a58144" target="_blank" class="btn-deposit" id="modalDeposit">ACESSAR PLATAFORMA</a>
+      </div>
+
+      <div class="note">Ao clicar em "ACESSAR PLATAFORMA" será redirecionado para o site parceiro onde poderá criar conta.</div>
+    </div>
+  </div>
+
+  <script>
+    const historyList = document.getElementById('historyList');
+    function nowTime(){ const d=new Date(); return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+    function createHistoryItem(item){
+      const el = document.createElement('div'); el.className='history-item';
+      const left = document.createElement('div'); left.className='left';
+      const time = document.createElement('div'); time.className='time'; time.textContent = item.time;
+      const meta = document.createElement('div'); meta.className='meta';
+      ['Apos: ' + item.after, 'Cash: ' + item.cash, 'Vela: ' + item.vela].forEach(t=>{ const p=document.createElement('div'); p.className='meta-pill'; p.textContent=t; meta.appendChild(p); });
+      left.appendChild(time); left.appendChild(meta);
+      const badge = document.createElement('div'); badge.className='badge ' + (item.result === 'GREEN' ? 'green':'red'); badge.textContent = item.result === 'GREEN' ? 'GREEN':'LOSS';
+      el.appendChild(left); el.appendChild(badge);
+      return el;
+    }
+    for(let i=0;i<2;i++){ historyList.appendChild(createHistoryItem({time:nowTime(), after:(Math.random()*5+1).toFixed(2)+'x', cash:(Math.random()*3+1).toFixed(2)+'x', vela:(Math.random()*9+1).toFixed(2)+'x', result: Math.random()>0.4 ? 'GREEN':'LOSS'})); }
+
+    // Modal behavior
+    const overlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const closeX = document.getElementById('closeX');
+    function showModal(){ overlay.classList.add('show'); modalClose.focus(); }
+    function hideModal(){ overlay.classList.remove('show'); }
+    window.addEventListener('load', ()=>{
+      // Online aleatório 1-20
+      document.getElementById("onlineCounter").textContent = `● ${Math.floor(Math.random()*20+1)} online`;
+      setTimeout(showModal, 4000);
+    });
+    modalClose.addEventListener('click', hideModal);
+    closeX.addEventListener('click', hideModal);
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay) hideModal(); });
+    const observer = new MutationObserver(()=>{ document.body.style.overflow = overlay.classList.contains('show') ? 'hidden' : ''; });
+    observer.observe(overlay, {attributes:true, attributeFilter:['class']});
+
+    // Notificações
+    document.getElementById('notifyBtn').addEventListener('click', async ()=>{
+      if('Notification' in window){
+        const perm = await Notification.requestPermission();
+        if(perm === 'granted') new Notification('Notificações ativadas', {body:'Irá receber sinais deste site.'});
+        else alert('Permissão para notificações negada pelo browser.');
+      } else alert('Notificações não suportadas neste browser.');
+    });
+
+    // Atualiza texto do placar a cada 10s
+    const frasesVelas = ["Analisando velas","Monitorando tendências","Calculando probabilidades","Estudando padrões","Verificando sinais","Aguardando oportunidades"];
+    const pillText = document.getElementById("pillText");
+    setInterval(()=>{
+      const randomFrase = frasesVelas[Math.floor(Math.random() * frasesVelas.length)];
+      pillText.textContent = randomFrase;
+    },10000);
+  </script>
+</body>
+</html>
